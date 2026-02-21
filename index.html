@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inscription — InfoTelCom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0b1f3a;
+      --blue:   #1a56db;
+      --cyan:   #00d4ff;
+      --light:  #f0f6ff;
+      --white:  #ffffff;
+      --gray:   #6b7a99;
+      --border: #d0ddef;
+      --error:  #e53e3e;
+      --success:#16a34a;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      top: -30%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(26,86,219,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes gridMove {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(40px); }
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Brand header */
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.6s ease both;
+    }
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.5rem;
+    }
+    .brand-icon {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .brand-name span { color: var(--cyan); }
+    .brand-tagline {
+      font-size: 0.85rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    /* Card header */
+    .card-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3060 100%);
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-header::before {
+      content: '';
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 160px; height: 160px;
+      border: 2px solid rgba(0,212,255,0.15);
+      border-radius: 50%;
+    }
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border: 2px solid rgba(0,212,255,0.08);
+      border-radius: 50%;
+    }
+    .card-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .card-header p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,212,255,0.15);
+      border: 1px solid rgba(0,212,255,0.3);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .header-badge::before { content: '●'; font-size: 0.5rem; }
+
+    /* Form body */
+    .card-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    /* Form grid */
+    .form-row {
+      display: grid;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+    .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .form-row.cols-1 { grid-template-columns: 1fr; }
+
+    /* Field */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .field label .req { color: var(--blue); margin-left: 2px; }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background: var(--light);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #9faec4; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--blue);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+    }
+    .field select { cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a99' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    /* Phone with prefix */
+    .phone-wrap { display: flex; gap: 8px; }
+    .phone-prefix {
+      padding: 0.75rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: var(--light);
+      cursor: pointer;
+      outline: none;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .phone-prefix:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,0.1); }
+    .phone-input { flex: 1; }
+
+    /* Group selector */
+    .group-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .group-option { position: relative; }
+    .group-option input[type="radio"] { display: none; }
+    .group-option label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.9rem 1.1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--light);
+      transition: all 0.2s ease;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+    .group-option input:checked + label {
+      border-color: var(--blue);
+      background: #eff6ff;
+      color: var(--navy);
+    }
+    .group-badge {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: white;
+    }
+    .group-a .group-badge { background: var(--blue); }
+    .group-b .group-badge { background: #d97706; }
+    .group-option input:checked + label .group-badge { box-shadow: 0 3px 10px rgba(26,86,219,0.3); }
+    .group-b input:checked + label { border-color: #d97706; background: #fffbeb; }
+    .group-info { display: flex; flex-direction: column; gap: 1px; }
+    .group-info strong { font-size: 0.88rem; color: var(--navy); }
+    .group-info span { font-size: 0.75rem; color: var(--gray); }
+
+    /* Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    /* Checkbox */
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 1rem;
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+    }
+    .checkbox-field input[type="checkbox"] {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--blue);
+      margin-top: 1px;
+      cursor: pointer;
+    }
+    .checkbox-field p {
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .checkbox-field a { color: var(--blue); text-decoration: none; font-weight: 500; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--blue), #1d4ed8);
+      color: white;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(26,86,219,0.4);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit::after {
+      content: '→';
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .btn-submit:hover::after { transform: translateX(4px); }
+
+    /* Success message */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .success-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 8px 20px rgba(22,163,74,0.3);
+    }
+    .success-msg h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .success-msg p { color: var(--gray); font-size: 0.9rem; }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .form-row.cols-2 { grid-template-columns: 1fr; }
+      .card-header, .card-body { padding: 1.5rem; }
+      .group-selector { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-icon">📡</div>
+      <div class="brand-name">Info<span>Tel</span>Com</div>
+    </div>
+    <div class="brand-tagline">Département Informatique & Télécommunications</div>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+    <!-- Header -->
+    <div class="card-header">
+      <div class="header-badge">Inscriptions ouvertes</div>
+      <h1>Formulaire d'Inscription</h1>
+      <p>Première Année — Filières SIGL &amp; RT · Matières Informatiques</p>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body">
+      <form id="inscriptionForm" novalidate>
+
+        <!-- Section 1 : Identité -->
+        <div class="section-divider">
+          <span class="section-label">👤 Informations personnelles</span>
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="field">
+            <label>Prénom <span class="req">*</span></label>
+            <input type="text" name="prenom" placeholder="Votre prénom" required />
+          </div>
+          <div class="field">
+            <label>Nom <span class="req">*</span></label>
+            <input type="text" name="nom" placeholder="Votre nom" required />
+          </div>
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="votre.email@exemple.com" required />
+          </div>
+          <div class="field">
+            <label>Téléphone <span class="req">*</span></label>
+            <div class="phone-wrap">
+              <select class="phone-prefix" name="indicatif">
+                <option value="+242">🇨🇬 +242</option>
+                <option value="+241">🇬🇦 +241</option>
+                <option value="+237">🇨🇲 +237</option>
+                <option value="+243">🇨🇩 +243</option>
+                <option value="+225">🇨🇮 +225</option>
+                <option value="+33">🇫🇷 +33</option>
+              </select>
+              <input class="phone-input" type="tel" name="telephone" placeholder="068 498 792" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2 : Formation -->
+        <div class="section-divider">
+          <span class="section-label">🎓 Filière & Groupe</span>
+        </div>
+
+        <div class="form-row cols-2">
+          <div class="field">
+            <label>Option / Filière <span class="req">*</span></label>
+            <select name="option" required>
+              <option value="" disabled selected>Sélectionnez votre filière</option>
+              <option value="SIGL">SIGL — Systèmes d'Information &amp; Génie Logiciel</option>
+              <option value="RT">RT — Réseaux &amp; Télécommunications</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Niveau</label>
+            <select name="niveau">
+              <option value="1ere">1ère Année</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 1.2rem;">
+          <label>Choisissez votre groupe <span class="req">*</span></label>
+          <div class="group-selector">
+            <div class="group-option group-a">
+              <input type="radio" name="groupe" id="groupeA" value="A" required />
+              <label for="groupeA">
+                <div class="group-badge">A</div>
+                <div class="group-info">
+                  <strong>Groupe A</strong>
+                  <span>🕐 13h00 — 16h00</span>
+                </div>
+              </label>
+            </div>
+            <div class="group-option group-b">
+              <input type="radio" name="groupe" id="groupeB" value="B" />
+              <label for="groupeB">
+                <div class="group-badge" style="background:#d97706;">B</div>
+                <div class="group-info">
+                  <strong>Groupe B</strong>
+                  <span>🌆 18h00 — 21h00</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3 : Message -->
+        <div class="section-divider">
+          <span class="section-label">💬 Message (optionnel)</span>
+        </div>
+
+        <div class="form-row cols-1">
+          <div class="field">
+            <label>Message ou questions</label>
+            <textarea name="message" placeholder="Décrivez votre projet, posez vos questions ou partagez toute information utile..."></textarea>
+          </div>
+        </div>
+
+        <!-- Consent -->
+        <div class="checkbox-field">
+          <input type="checkbox" id="consent" name="consent" required />
+          <p>J'accepte que mes informations soient utilisées dans le cadre de mon inscription à <strong>InfoTelCom</strong> et je consens au traitement de mes données conformément à la <a href="#">politique de confidentialité</a>.</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit">
+          Envoyer mon inscription
+        </button>
+
+      </form>
+
+      <!-- Success -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✓</div>
+        <h3>Inscription envoyée avec succès !</h3>
+        <p>Merci pour votre inscription. Vous recevrez une confirmation par email dans les 24 heures.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('inscriptionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+
+    // Validation basique
+    required.forEach(el => {
+      if (el.type === 'radio') {
+        const group = form.querySelectorAll(`[name="${el.name}"]`);
+        const checked = [...group].some(r => r.checked);
+        if (!checked) valid = false;
+      } else if (!el.value.trim()) {
+        el.style.borderColor = 'var(--error)';
+        el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+        valid = false;
+      }
+    });
+
+    if (!valid) {
+      alert('Veuillez remplir tous les champs obligatoires');
+      return;
+    }
+
+    // Collecter les données du formulaire
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    data.consent = form.querySelector('input[name="consent"]').checked;
+
+    try {
+      // Envoyer les données au serveur
+      const response = await fetch('/api/submit-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // Succès : afficher le message de confirmation
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        // Erreur serveur
+        alert(`Erreur : ${result.error || 'Erreur lors de l\'envoi'}`);
+      }
+    } catch (error) {
+      console.error('Erreur:', error);
+      alert('Erreur de connexion au serveur. Veuillez réessayer.');
+    }
+  });
+</script>
+
+</body>
+</html>
